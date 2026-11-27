@@ -1,6 +1,6 @@
 {
   "id": "com.lightsolutions.hiluxds8",
-  "version": "2.22.0",
+  "version": "2.23.0",
   "compatibility": ">=5.0.0",
   "sdk": 3,
   "platforms": [
@@ -492,6 +492,25 @@
               "value": 1.5,
               "min": 0.5,
               "max": 10
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Presence simulation"
+          },
+          "children": [
+            {
+              "id": "stops_presence",
+              "type": "checkbox",
+              "label": {
+                "en": "Pressing this button stops the presence simulation"
+              },
+              "hint": {
+                "en": "For buttons at the entrance: whoever comes home presses one first. Lights the simulation switched on elsewhere go off, the lights of this button stay as you set them, and Homey posts a notification."
+              },
+              "value": false
             }
           ]
         }

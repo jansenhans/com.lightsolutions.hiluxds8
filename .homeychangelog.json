@@ -142,5 +142,8 @@
   },
   "2.19.1": {
     "en": "Live connection: one missed keepalive is retried before the connection is dropped (fewer drops on weak Wi-Fi)."
+  },
+  "2.23.0": {
+    "en": "Presence simulation stops when someone comes home: tick the new setting on the entrance buttons. Homey posts a notification when it happens."
   }
 }

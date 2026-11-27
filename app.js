@@ -926,7 +926,15 @@ class HiluxDS8App extends Homey.App {
     // "&" travels as "," (mJS cannot url-encode); values are plain tokens
     const qs = (params.get('q') || '').split(',').filter(Boolean).join('&');
     if (!/^[a-z_]+=[\w.]+(?:&[a-z_]+=[\w.]+)*$/.test(qs)) return false;
-    this._enqueueBurst(`${address}/${input}`, cfg.lights, qs, params.get('v') === '1');
+    const key = `${address}/${input}`;
+    this._enqueueBurst(key, cfg.lights, qs, params.get('v') === '1');
+    // Someone pressed an entrance button: they're home, so the simulation
+    // ends (the button's own lights are left as they just set them)
+    const who = this._presenceStops && this._presenceStops.get(key);
+    if (who && this._presence && this._presence.running) {
+      this._presence.stopForArrival(cfg.lights, who)
+        .catch((err) => this.error('Presence stop on arrival failed:', err.message));
+    }
     return true;
   }
 
@@ -1156,10 +1164,15 @@ class HiluxDS8App extends Homey.App {
 
     // i4 address -> { '<input>': config }
     const perI4 = new Map();
+    // '<i4 address>/<input>' -> button name, for entrance buttons that end
+    // the presence simulation (kept apart from the script config so it
+    // never changes the deployed script's hash)
+    const presenceStops = new Map();
     for (const button of buttons) {
       const s = button.settings || {};
       if (!s.address) continue;
       const input = String(num(s.input, 0));
+      if (s.stops_presence === true) presenceStops.set(`${s.address}/${input}`, button.name);
       const zoneLights = sortAddresses(lightsByZone.get(button.zone) || []);
 
       if (zoneLights.length === 0 && !this._notifiedEmptyZones.has(button.id)) {
@@ -1188,6 +1201,7 @@ class HiluxDS8App extends Homey.App {
     // The command relay serves from this same map, so a zone move updates
     // the deployed script and the relay's light list together.
     this._i4Configs = perI4;
+    this._presenceStops = presenceStops;
 
     const pushBaseUrl = await this.getPushBaseUrl().catch(() => null);
 
