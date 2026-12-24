@@ -148,5 +148,8 @@
   },
   "2.23.1": {
     "en": "Fixed: on Shelly firmware 2.2.2 the button script was needlessly reinstalled every 5 minutes, leaving the button dead for a few seconds each time."
+  },
+  "2.23.2": {
+    "en": "Holding a button to dim works again on Shelly firmware 2.2.2: a safety timer picks up commands that got stuck during a hold."
   }
 }
