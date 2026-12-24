@@ -145,5 +145,8 @@
   },
   "2.23.0": {
     "en": "Presence simulation stops when someone comes home: tick the new setting on the entrance buttons. Homey posts a notification when it happens."
+  },
+  "2.23.1": {
+    "en": "Fixed: on Shelly firmware 2.2.2 the button script was needlessly reinstalled every 5 minutes, leaving the button dead for a few seconds each time."
   }
 }
